@@ -532,13 +532,14 @@ box-shadow:0 0 0 6px #e0b24a,0 0 0 9px #8a5a1e55,0 26px 60px #0008}
 
   /* ===================== Colombian Christmas trivia ===================== */
   const QS = [
-    { q: '¿Qué noche se celebra el Día de las Velitas?', o: ['La noche del 7 de diciembre', 'La noche del 24 de diciembre', 'La noche del 31 de diciembre'], a: 0, w: 'La noche del <b>7 de diciembre</b> se prenden velas y faroles en honor a la Inmaculada Concepción, que se celebra el 8.' },
+    { q: '¿Por qué se casó Adonay?', o: ['Por venganza', 'Por plata', 'Porque se cansó de esperar', 'La canción nunca lo dice'], a: 3, w: '¡Nadie sabe! La canción solo pregunta por qué no esperó. Su compositor, <b>Julio Erazo</b>, contó que se inspiró en una mujer que se casó con otro antes de que él pudiera conquistarla. La grabó <b>Rodolfo Aicardi con Los Hispanos</b> en 1970.' },
     { q: '¿Cuántos días dura la Novena de Aguinaldos?', o: ['7 días', '9 días', '12 días'], a: 1, w: 'Son <b>9 días</b>: del 16 al 24 de diciembre, rezando y cantando cada noche.' },
+    { q: 'Pero mira cómo beben los peces en el río… ¿qué beben?', o: ['Vino', 'Agua-rdiente', 'Cerveza', 'Agua'], a: 3, w: 'La canción no lo dice, pero son peces en un río: <b>¡agua!</b> Aunque en toda novena hay alguien que jura que es aguardiente.' },
     { q: '¿Con qué se hacen los buñuelos?', o: ['Plátano y panela', 'Queso y almidón de yuca o fécula de maíz', 'Arroz y coco'], a: 1, w: 'La masa lleva <b>queso costeño</b> rallado y <b>almidón de yuca</b> o fécula de maíz, y se fríe hasta quedar bien dorada.' },
-    { q: '¿Qué ingredientes llevan la natilla?', o: ['Leche, panela y fécula de maíz', 'Huevo, harina y azúcar', 'Leche condensada y gelatina'], a: 0, w: 'La natilla se cocina con <b>leche, panela y fécula de maíz</b>, con canela, revolviendo sin parar.' },
+    { q: 'Completa el título del clásico del 31: «Faltan cinco pa\' las…»', o: ['Once', 'Doce', 'Dos', 'Siete'], a: 1, w: '<b>«Faltan cinco pa\' las doce»</b> suena justo antes del Año Nuevo, mientras se alistan las uvas y la maleta.' },
     { q: 'En la tradición colombiana, ¿quién trae los regalos de Navidad?', o: ['Papá Noel', 'Los Reyes Magos', 'El Niño Dios'], a: 2, w: 'En Colombia los regalos los trae <b>el Niño Dios</b> la noche del 24.' },
-    { q: '¿Cuál de estos es un juego de aguinaldos?', o: ['Pajita en boca', 'Escondite inglés', 'Piedra, papel o tijera'], a: 0, w: '<b>Pajita en boca</b> es un clásico: hay que tener una pajita en la boca todo el día, y si te pillan sin ella, pierdes el aguinaldo.' },
-    { q: '¿Qué se celebra el 28 de diciembre?', o: ['El Año Viejo', 'El Día de los Santos Inocentes', 'La Epifanía'], a: 1, w: 'Es el <b>Día de los Santos Inocentes</b>, día de bromas. ¡Pásala por inocente!' }
+    { q: 'Completa el título del villancico: «Mi burrito…»', o: ['Bogotano', 'Sabanero', 'Cansado', 'Navideño'], a: 1, w: '<b>«Mi burrito sabanero»</b>, el villancico que todo niño colombiano se sabe de memoria.' },
+    { q: '¿Cuál de estos es un juego de aguinaldos?', o: ['Pajita en boca', 'Escondite inglés', 'Piedra, papel o tijera'], a: 0, w: '<b>Pajita en boca</b> es un clásico: hay que tener una pajita en la boca todo el día, y si te pillan sin ella, pierdes el aguinaldo.' }
   ];
   let qi = 0, score = 0, marks = [];
   const quiz = $('quiz');
@@ -566,7 +567,7 @@ box-shadow:0 0 0 6px #e0b24a,0 0 0 9px #8a5a1e55,0 26px 60px #0008}
     const nx = quiz.querySelector('.next'); nx.addEventListener('click', () => { qi++; qi < QS.length ? renderQ() : results(); }); nx.focus({ preventScroll: true });
   }
   function results() {
-    const msg = score === QS.length ? '¡Experto en Navidad colombiana!' : score >= 5 ? '¡Muy bien, eres de la novena!' : score >= 3 ? '¡Nada mal! Te falta un buñuelo' : '¡Te esperamos para aprender en la novena!';
+    const msg = score === QS.length ? '¡Experto en Navidad colombiana!' : score >= 6 ? '¡Muy bien, eres de la novena!' : score >= 4 ? '¡Nada mal! Te falta un buñuelo' : '¡Te esperamos para aprender en la novena!';
     quiz.innerHTML = prog() + `<div class="q"><p class="num">Tu puntaje</p><p class="big script">${score} de ${QS.length}</p><p class="msg script">${msg}</p>
       <div class="row"><button class="btn primary" id="replay">Jugar otra vez</button><label class="btn ghost" for="st7" tabindex="0" role="button">Volver a la invitación</label></div></div>`;
     $('replay').addEventListener('click', startQuiz);
